@@ -4,6 +4,18 @@
 
 It combines **TinyFish** (live web search and page extraction across 20 trusted sources) with **Gemini** (query understanding, search triage, and structured opportunity extraction with strict deadline validation) and streams real-time progress to the UI via Server-Sent Events (SSE).
 
+Features
+Live Multi-Source Search: Queries 20 curated platforms (Internshala, Devfolio, Hack2skill, Unstop, Kaggle, Buddy4Study, NSP, GSoC, Outreachy, and more) plus filtered open-web results.
+AI Profile Matching: Understands your course, year, skills, and location preference, extracts search keywords, triages live links, and scores each opportunity (1–10) with a personalized why_it_fits explanation.
+Strict Deadline Validation: Drops expired opportunities automatically based on today's date and highlights opportunities closing within 7 days.
+Real-Time SSE Progress: Streams live step updates, extracted keyword chips, and per-page fetch status pills to the UI.
+Filters & Dark Mode: Filter by category, toggle "Closing soon", sort by best match or deadline, inspect all 20 source statuses, and switch between light and dark themes.
+
+Tech Stack
+Framework: Next.js (App Router) + TypeScript + Tailwind CSS
+Web Search & Fetch: TinyFish Search & Fetch APIs (with rate limiting, 429 retry, and 30-minute in-memory page cache)
+AI: Google Gen AI SDK (@google/genai) with structured JSON output
+
 ## Setup (4 Steps)
 
 1. **Install dependencies**
